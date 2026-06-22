@@ -6,7 +6,7 @@ INSERT INTO Cliente (nome, cidade, celular, email) VALUES
     ('Carlos Souza', 'São Gonçalo', '21999990003', 'carlos.souza@email.com');
 
 INSERT INTO Garcom (nome, telefone, cpf, salario, turno) VALUES
-    ('Ana Pereira', '21988880001', '12345678901', 2500.00, 'MANHÃ'),
+    ('Ana Pereira', '21988880001', '12345678901', 2500.00, 'MANHA'),
     ('Pedro Costa', '21988880002', '98765432101', 2500.00, 'NOITE');
 
 INSERT INTO Mesa (quantidadeLugares, setor, status) VALUES

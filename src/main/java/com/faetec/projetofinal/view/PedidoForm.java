@@ -1,8 +1,10 @@
 package com.faetec.projetofinal.view;
 
+import com.faetec.projetofinal.controller.PedidoController;
 import javax.swing.*;
 
 public class PedidoForm {
+    private PedidoController controller;
     private JPanel pnlBody;
     private JLabel lblCodigo;
     private JTextField txtCodigo;
@@ -27,4 +29,17 @@ public class PedidoForm {
     private JComboBox cmbStatus;
     private JTextField txtTotalPagar;
     private JLabel lblTotalPagar;
+
+    public PedidoForm(PedidoController controller) {
+        this.controller = controller;
+    }
+
+    public JPanel getPnlBody(){
+        return pnlBody;
+    }
+
+    public JPanel getPnlBotoes() {
+        return pnlBotoes;
+    }
+
 }

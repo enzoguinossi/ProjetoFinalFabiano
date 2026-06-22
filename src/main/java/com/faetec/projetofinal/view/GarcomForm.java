@@ -1,8 +1,10 @@
 package com.faetec.projetofinal.view;
 
+import com.faetec.projetofinal.controller.GarcomController;
 import javax.swing.*;
 
 public class GarcomForm {
+    private GarcomController controller;
     private JPanel pnlBody;
     private JLabel lblCodigo;
     private JTextField txtCodigo;
@@ -25,4 +27,16 @@ public class GarcomForm {
     private JButton btnFechar;
     private JLabel lblTurno;
     private JComboBox cmbTurno;
+
+    public GarcomForm(GarcomController controller) {
+        this.controller = controller;
+    }
+
+    public JPanel getPnlBody(){
+        return pnlBody;
+    }
+
+    public JPanel getPnlBotoes() {
+        return pnlBotoes;
+    }
 }

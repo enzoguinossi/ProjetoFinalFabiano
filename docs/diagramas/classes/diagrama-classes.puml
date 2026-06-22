@@ -39,20 +39,24 @@ frame "Enumeradores" as fenum {
 '===============================================================
 frame "Apresentação" as fap <<Frame>> {
     interface FormularioBase {
-        + {abstract} actionSalvar()
-        + {abstract} actionAlterar()
-        + {abstract} actionExcluir()
-        + {abstract} actionListar()
+        + {abstract} salvar()
+        + {abstract} alterar()
+        + {abstract} excluir()
+        + {abstract} listar()
         + {abstract} limparCampos()
         + {abstract} validarCampos() : boolean
     }
 
     class FramePrincipal {
         - pnlConteudo: JPanel
+        - pnlBotoesContainer: JPanel
         - menuBar: JMenuBar
+        - cardConteudo: CardLayout
+        - cardBotoes: CardLayout
         ..
-        + adicionarFormulario(chave: String, painel: JPanel)
+        + adicionarFormulario(chave: String, pnlBody: JPanel, pnlBotoes: JPanel)
         + exibirFormulario(chave: String)
+        + getJMenuBar() : JMenuBar
     }
 
     class ClienteForm implements FormularioBase {
@@ -178,7 +182,7 @@ frame "Controle" as fco <<Rectangle>> {
     class PedidoController {
         + novoPedido(pedido: Pedido) : boolean
         + adicionarItem(pedido: Pedido, item: ItemPedido) : boolean
-        + removerItem(item: ItemPedido) : boolean
+        + removerItem(pedido: Pedido, item: ItemPedido) : boolean
         + encerrarPedido(pedido: Pedido) : boolean
         + listar() : List<Pedido>
     }
@@ -186,10 +190,22 @@ frame "Controle" as fco <<Rectangle>> {
     class ControladoraInterface {
         + main(args: String[])
         ..
-        - configurarMenu(menuBar: JMenuBar)
-        - inicializarFormularios(frame: FramePrincipal)
+        - configurarMenu(menuBar: JMenuBar, frame: FramePrincipal)
+        - inicializarFormularios(frame: FramePrincipal,
+                                 cc: ClienteController,
+                                 gc: GarcomController,
+                                 mc: MesaController,
+                                 pc: PratoController,
+                                 pedc: PedidoController)
     }
 }
+
+note right of PedidoController
+    removerItem necessita de pedido: Pedido
+    pois ItemPedido no possui referncia
+    ao pedido_id na tabela ItemPedido
+    (PK composta: pedido_id + prato_id)
+end note
 
 '===============================================================
 '                  CAMADA DE DADOS (DATA ACCESS)
@@ -209,6 +225,13 @@ frame "Dados" as fda <<Database>> {
 '                  ENTIDADES (MODEL)
 '===============================================================
 frame "Entidades" as fen <<Folder>> {
+
+    class Gerente {
+        - codigo: int
+        --
+        - nome: String
+        - cidade: String
+    }
 
     class Cliente {
         - codigo: int
@@ -354,11 +377,11 @@ GarcomForm  ..|> FormularioBase
 MesaForm    ..|> FormularioBase
 PratoForm   ..|> FormularioBase
 
-FramePrincipal "1" o-- "1..*" ClienteForm
-FramePrincipal "1" o-- "1..*" GarcomForm
-FramePrincipal "1" o-- "1..*" MesaForm
-FramePrincipal "1" o-- "1..*" PratoForm
-FramePrincipal "1" o-- "1..*" PedidoForm
+FramePrincipal "1" o-- "1..*" ClienteForm: chama >
+FramePrincipal "1" o-- "1..*" GarcomForm: chama >
+FramePrincipal "1" o-- "1..*" MesaForm: chama >
+FramePrincipal "1" o-- "1..*" PratoForm: chama >
+FramePrincipal "1" o-- "1..*" PedidoForm: chama >
 
 '''''''''''''''''''''''''''''''''''''''''''''''''
 ' DA APRESENTAÇÃO PARA O CONTROLE
@@ -372,11 +395,11 @@ PedidoForm  ..> PedidoController : chama >
 '''''''''''''''''''''''''''''''''''''''''''''''''
 ' DO CONTROLE PARA OS DADOS
 '''''''''''''''''''''''''''''''''''''''''''''''''
-ClienteController ..> SQLController : usa
-GarcomController  ..> SQLController : usa
-MesaController    ..> SQLController : usa
-PratoController   ..> SQLController : usa
-PedidoController  ..> SQLController : usa
+ClienteController ..> SQLController : usa >
+GarcomController  ..> SQLController : usa >
+MesaController    ..> SQLController : usa >
+PratoController   ..> SQLController : usa >
+PedidoController  ..> SQLController : usa >
 
 '''''''''''''''''''''''''''''''''''''''''''''''''
 ' DO CONTROLE PARA AS ENTIDADES

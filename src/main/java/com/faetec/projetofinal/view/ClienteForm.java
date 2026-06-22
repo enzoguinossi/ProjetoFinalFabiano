@@ -1,8 +1,10 @@
 package com.faetec.projetofinal.view;
 
+import com.faetec.projetofinal.controller.ClienteController;
 import javax.swing.*;
 
 public class ClienteForm {
+    private ClienteController controller;
     private JPanel content;
     private JPanel pnlBotoes;
     private JPanel pnlBody;
@@ -24,7 +26,15 @@ public class ClienteForm {
     private JLabel lblEmail;
     private JTextField txtEmail;
 
-    ClienteForm() {
+    public ClienteForm(ClienteController controller) {
+        this.controller = controller;
+    }
 
+    public JPanel getPnlBody(){
+        return pnlBody;
+    }
+
+    public JPanel getPnlBotoes() {
+        return pnlBotoes;
     }
 }

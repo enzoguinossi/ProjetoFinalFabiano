@@ -1,0 +1,62 @@
+package com.faetec.projetofinal.controller;
+
+import com.faetec.projetofinal.data.SQLController;
+import com.faetec.projetofinal.entity.Mesa;
+import com.faetec.projetofinal.entity.StatusMesa;
+
+import java.util.List;
+import java.util.Map;
+
+public class MesaController {
+
+    private final SQLController sql;
+
+    public MesaController(SQLController sql) {
+        this.sql = sql;
+    }
+
+    public boolean salvar(Mesa mesa) {
+        String sql = "INSERT INTO Mesa (quantidadeLugares, setor, status) VALUES (?, ?, ?)";
+        Object[] params = {
+                mesa.getQuantidadeLugares(),
+                mesa.getSetor(),
+                mesa.getStatus().name()
+        };
+        int linhas = this.sql.executeUpdate(sql, params);
+        return linhas > 0;
+    }
+
+    public boolean alterar(Mesa mesa) {
+        String sql = "UPDATE Mesa SET quantidadeLugares = ?, setor = ?, status = ? WHERE codigo = ?";
+        Object[] params = {
+                mesa.getQuantidadeLugares(),
+                mesa.getSetor(),
+                mesa.getStatus().name(),
+                mesa.getCodigo()
+        };
+        int linhas = this.sql.executeUpdate(sql, params);
+        return linhas > 0;
+    }
+
+    public boolean excluir(int codigo) {
+        String sql = "DELETE FROM Mesa WHERE codigo = ?";
+        Object[] params = { codigo };
+        int linhas = this.sql.executeUpdate(sql, params);
+        return linhas > 0;
+    }
+
+    public List<Mesa> listar() {
+        String sql = "SELECT * FROM Mesa";
+        List<Map<String, Object>> linhas = this.sql.executeQuery(sql, null);
+        return linhas.stream().map(this::mapearMesa).toList();
+    }
+
+    private Mesa mapearMesa(Map<String, Object> linha) {
+        Mesa m = new Mesa();
+        m.setCodigo(((Number) linha.get("codigo")).intValue());
+        m.setQuantidadeLugares(((Number) linha.get("quantidadeLugares")).intValue());
+        m.setSetor((String) linha.get("setor"));
+        m.setStatus(StatusMesa.valueOf((String) linha.get("status")));
+        return m;
+    }
+}

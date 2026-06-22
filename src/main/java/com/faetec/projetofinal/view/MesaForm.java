@@ -1,8 +1,10 @@
 package com.faetec.projetofinal.view;
 
+import com.faetec.projetofinal.controller.MesaController;
 import javax.swing.*;
 
 public class MesaForm {
+    private MesaController controller;
     private JPanel pnlBody;
     private JLabel lblCodigo;
     private JTextField txtCodigo;
@@ -21,4 +23,16 @@ public class MesaForm {
     private JButton btnFechar;
     private JLabel lblSituacao;
     private JComboBox cmbSituacao;
+
+    public MesaForm(MesaController controller) {
+        this.controller = controller;
+    }
+
+    public JPanel getPnlBody(){
+        return pnlBody;
+    }
+
+    public JPanel getPnlBotoes() {
+        return pnlBotoes;
+    }
 }

@@ -1,8 +1,10 @@
 package com.faetec.projetofinal.view;
 
+import com.faetec.projetofinal.controller.PratoController;
 import javax.swing.*;
 
 public class PratoForm {
+    private PratoController controller;
     private JPanel pnlBody;
     private JLabel lblCodigo;
     private JTextField txtCodigo;
@@ -23,4 +25,16 @@ public class PratoForm {
     private JPanel content;
     private JLabel lblPreco;
     private JTextField txtPreco;
+
+    public PratoForm(PratoController controller) {
+        this.controller = controller;
+    }
+
+    public JPanel getPnlBody(){
+        return pnlBody;
+    }
+
+    public JPanel getPnlBotoes() {
+        return pnlBotoes;
+    }
 }
