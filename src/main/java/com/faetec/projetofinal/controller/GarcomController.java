@@ -55,6 +55,14 @@ public class GarcomController {
         return linhas.stream().map(this::mapearGarcom).toList();
     }
 
+    public Garcom buscarPorCodigo(int codigo) {
+        String sql = "SELECT * FROM Garcom WHERE codigo = ?";
+        Object[] params = { codigo };
+        List<Map<String, Object>> linhas = this.sql.executeQuery(sql, params);
+        if (linhas.isEmpty()) return null;
+        return mapearGarcom(linhas.get(0));
+    }
+
     private Garcom mapearGarcom(Map<String, Object> linha) {
         Garcom g = new Garcom();
         g.setCodigo(((Number) linha.get("codigo")).intValue());

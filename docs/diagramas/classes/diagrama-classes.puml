@@ -1,9 +1,7 @@
 @startuml Restaurante
+
 skinparam linetype ortho
 skinparam packageStyle rect
-
-top to bottom direction
-skinparam ranksep 120
 
 '===============================================================
 '                          ENUMERADORES
@@ -21,7 +19,7 @@ frame "Enumeradores" as fenum {
     }
 
     enum TurnosTrabalho {
-        MANHÃ
+        MANHA
         TARDE
         NOITE
     }
@@ -39,6 +37,7 @@ frame "Enumeradores" as fenum {
 '===============================================================
 frame "Apresentação" as fap <<Frame>> {
     interface FormularioBase {
+      -- Operações do Formulário --
         + {abstract} salvar()
         + {abstract} alterar()
         + {abstract} excluir()
@@ -47,102 +46,188 @@ frame "Apresentação" as fap <<Frame>> {
         + {abstract} validarCampos() : boolean
     }
 
-    class FramePrincipal {
-        - pnlConteudo: JPanel
-        - pnlBotoesContainer: JPanel
-        - menuBar: JMenuBar
-        - cardConteudo: CardLayout
-        - cardBotoes: CardLayout
-        ..
-        + adicionarFormulario(chave: String, pnlBody: JPanel, pnlBotoes: JPanel)
-        + exibirFormulario(chave: String)
-        + getJMenuBar() : JMenuBar
-    }
+class ClienteForm implements FormularioBase {
+  -- Dependências --
+  - controller: ClienteController
+  -- Componentes da Interface --
+  - content: JPanel
+  - pnlBody: JPanel
+  - pnlBotoes: JPanel
+  - lblCodigo: JLabel
+  - lblNome: JLabel
+  - lblEmail: JLabel
+  - lblCelular: JLabel
+  - lblCidade: JLabel
+  - txtCodigo: JTextField
+  - txtNome: JTextField
+  - txtEmail: JTextField
+  - txtCelular: JTextField
+  - txtCidade: JTextField
+  - btnSalvar: JButton
+  - btnAlterar: JButton
+  - btnExcluir: JButton
+  - btnListar: JButton
+  - tblClientes: JTable
+  -- Métodos Públicos --
+  + getPnlBody(): JPanel
+  + getPnlBotoes(): JPanel
+  -- Métodos Privados --
+  - onTableRowSelected(ListSelectionEvent): void
+}
 
-    class ClienteForm implements FormularioBase {
-        - controller: ClienteController
-        --
-        - lblCodigo: JLabel
-        - txtCodigo: JTextField
-        - lblNome: JLabel
-        - txtNome: JTextField
-        - lblCidade: JLabel
-        - txtCidade: JTextField
-        - lblCelular: JLabel
-        - txtCelular: JTextField
-        - lblEmail: JLabel
-        - txtEmail: JTextField
-    }
+class GarcomForm implements FormularioBase {
+  -- Dependências --
+  - controller: GarcomController
+  -- Componentes da Interface --
+  - content: JPanel
+  - pnlBody: JPanel
+  - pnlBotoes: JPanel
+  - lblCodigo: JLabel
+  - lblNome: JLabel
+  - lblCPF: JLabel
+  - lblTelefone: JLabel
+  - lblSalario: JLabel
+  - lblTurno: JLabel
+  - txtCodigo: JTextField
+  - txtNome: JTextField
+  - txtCPF: JTextField
+  - txtTelefone: JTextField
+  - txtSalario: JTextField
+  - cmbTurno: JComboBox
+  - btnSalvar: JButton
+  - btnAlterar: JButton
+  - btnExcluir: JButton
+  - btnListar: JButton
+  - tblGarcons: JTable
+  -- Métodos Públicos --
+  + getPnlBody(): JPanel
+  + getPnlBotoes(): JPanel
+  -- Métodos Privados --
+  - onTableRowSelected(ListSelectionEvent): void
+}
 
-    class GarcomForm implements FormularioBase {
-        - controller: GarcomController
-        --
-        - lblCodigo: JLabel
-        - txtCodigo: JTextField
-        - lblNome: JLabel
-        - txtNome:   JTextField
-        - lblTelefone: JLabel
-        - txtTelefone: JTextField
-        - lblCPF: JLabel
-        - txtCPF: JTextField
-        - lblSalario: JLabel
-        - txtSalario: JTextField
-        - lblTurno: JLabel
-        - cmbTurno: JComboBox
-    }
+class MesaForm implements FormularioBase {
+  -- Dependências --
+  - controller: MesaController
+  -- Constantes --
+  - MIN_LUGARES: int
+  - MAX_LUGARES: int
+  - PASSO_LUGARES: int
+  -- Componentes da Interface --
+  - content: JPanel
+  - pnlBody: JPanel
+  - pnlBotoes: JPanel
+  - lblCodigo: JLabel
+  - lblQuantidadeLugares: JLabel
+  - lblSetor: JLabel
+  - lblSituacao: JLabel
+  - txtCodigo: JTextField
+  - txtSetor: JTextField
+  - spnQuantidadeLugares: JSpinner
+  - cmbSituacao: JComboBox
+  - btnSalvar: JButton
+  - btnAlterar: JButton
+  - btnExcluir: JButton
+  - btnListar: JButton
+  - tblMesas: JTable
+  -- Métodos Públicos --
+  + getPnlBody(): JPanel
+  + getPnlBotoes(): JPanel
+  -- Métodos Privados --
+  - onTableRowSelected(ListSelectionEvent): void
+}
 
-    class MesaForm implements FormularioBase {
-        - controller: MesaController
-        --
-        - lblCodigo: JLabel
-        - txtCodigo: JTextField
-        - lblQuantidadeLugares: JLabel
-        - txtQuantidadeLugares: JTextField
-        - lblSituacao: JLabel
-        - cmbSituacao: JComboBox
-        - lblSetor: JLabel
-        - txtSetor: JTextField
-    }
+class PedidoForm implements FormularioBase {
+  -- Dependências --
+  - controller: PedidoController
+  - clienteController: ClienteController
+  - garcomController: GarcomController
+  - mesaController: MesaController
+  - pratoController: PratoController
+  - pedidoAtual: Pedido
+  -- Componentes da Interface --
+  - content: JPanel
+  - pnlBody: JPanel
+  - pnlBotoes: JPanel
+  - lblCodigo: JLabel
+  - lblCliente: JLabel
+  - lblGarcom: JLabel
+  - lblMesa: JLabel
+  - lblStatus: JLabel
+  - lblData: JLabel
+  - lblTotalPagar: JLabel
+  - txtCodigo: JTextField
+  - txtData: JTextField
+  - txtTotalPagar: JTextField
+  - cmbCliente: JComboBox<Cliente>
+  - cmbGarcom: JComboBox<Garcom>
+  - cmbMesa: JComboBox<Mesa>
+  - cmbStatus: JComboBox<StatusPedido>
+  - btnNovoPedido: JButton
+  - alterarPedidoButton: JButton
+  - btnAdicionarItem: JButton
+  - btnRemoverItem: JButton
+  - btnExcluirPedido: JButton
+  - btnListar: JButton
+  - tblPedidos: JTable
+  - tblItensPedido: JTable
+  - scrlTblPedidos: JScrollPane
+  - scrlTblItens: JScrollPane
+  -- Métodos Públicos --
+  + getPnlBody(): JPanel
+  + getPnlBotoes(): JPanel
+  -- Métodos Privados --
+  - configurarRenderizacaoCombos(): void
+  - carregarCombos(): void
+  - carregarPedido(int): void
+  - atualizarTabelaItens(): void
+  - adicionarItem(): void
+  - removerItem(): void
+  - onPedidoTableRowSelected(ListSelectionEvent): void
+  - onItemTableRowSelected(ListSelectionEvent): void
+}
 
-    class PratoForm implements FormularioBase {
-        - controller: PratoController
-        --
-        - lblCodigo: JLabel
-        - txtCodigo: JTextField
-        - lblNome: JLabel
-        - txtNome: JTextField
-        - lblDescricao: JLabel
-        - txtDescricao: JTextField
-        - lblTipo: JLabel
-        - cmbTipo: JComboBox
-        - lblPreco: JLabel
-        - txtPreco: JTextField
-    }
+class PratoForm implements FormularioBase {
+  -- Dependências --
+  - controller: PratoController
+  -- Componentes da Interface --
+  - content: JPanel
+  - pnlBody: JPanel
+  - pnlBotoes: JPanel
+  - lblCodigo: JLabel
+  - lblNome: JLabel
+  - lblDescricao: JLabel
+  - lblPreco: JLabel
+  - lblTipo: JLabel
+  - txtCodigo: JTextField
+  - txtNome: JTextField
+  - txtDescricao: JTextField
+  - txtPreco: JTextField
+  - cmbTipo: JComboBox
+  - btnSalvar: JButton
+  - btnAlterar: JButton
+  - btnExcluir: JButton
+  - btnListar: JButton
+  - tblPratos: JTable
+  -- Métodos Públicos --
+  + getPnlBody(): JPanel
+  + getPnlBotoes(): JPanel
+  -- Métodos Privados --
+  - onTableRowSelected(ListSelectionEvent): void
+}
 
-    class PedidoForm {
-        - controller: PedidoController
-        --
-        - lblCodigo: JLabel
-        - txtCodigo: JTextField
-        - lblData: JLabel
-        - txtData: JTextField
-        - lblStatus: JLabel
-        - cmbStatus: JComboBox
-        - lblGarcom: JLabel
-        - cmbGarcom: JComboBox
-        - lblMesa: JLabel
-        - cmbMesa: JComboBox
-        - lblCliente: JLabel
-        - cmbCliente: JComboBox
-        - lblTotalPagar: JLabel
-        - txtTotalPagar: JTextField
-        ..
-        + novoPedido()
-        + adicionarItem()
-        + removerItem()
-        + encerrarPedido()
-        + fechar()
-    }
+class FramePrincipal {
+-- commponentes da Interface --
+  - menuBar: JMenuBar
+  - pnlConteudo: JPanel
+  - pnlBotoesContainer: JPanel
+  - cardConteudo: CardLayout
+  - cardBotoes: CardLayout
+-- Gerenciamento da Interface --
+  + adicionarFormulario(String, JPanel, JPanel): void
+  + exibirFormulario(String): void
+  + getJMenuBar(): JMenuBar
+}
 }
 
 '===============================================================
@@ -150,74 +235,112 @@ frame "Apresentação" as fap <<Frame>> {
 '===============================================================
 frame "Controle" as fco <<Rectangle>> {
 
-    class ClienteController {
-        + salvar(cliente: Cliente) : boolean
-        + alterar(cliente: Cliente) : boolean
-        + excluir(codigo: int) : boolean
-        + listar() : List<Cliente>
-        + buscarPorCodigo(codigo: int) : Cliente
+    class InterfaceController {
+      -- Inicialização --
+      + main(String[]): void
+      -- Configuração da Interface --
+      - configurarMenu(JMenuBar, FramePrincipal): void
+      - inicializarFormularios(FramePrincipal, ClienteController, GarcomController, MesaController, PratoController, PedidoController): void
     }
 
+    class ClienteController {
+      -- Dependências --
+      - sql: SQLController
+      -- Operações CRUD --
+      + salvar(Cliente): boolean
+      + alterar(Cliente): boolean
+      + excluir(int): boolean
+      + buscarPorCodigo(int): Cliente
+      + listar(): List<Cliente>
+      -- Métodos Auxiliares --
+      - mapearCliente(Map<String, Object>): Cliente
+    }
+
+
     class GarcomController {
-        + salvar(garcom: Garcom) : boolean
-        + alterar(garcom: Garcom) : boolean
-        + excluir(codigo: int) : boolean
-        + listar() : List<Garcom>
+      -- Dependências --
+      - sql: SQLController
+      -- Operações CRUD --
+      + salvar(Garcom): boolean
+      + alterar(Garcom): boolean
+      + excluir(int): boolean
+      + buscarPorCodigo(int): Garcom
+      + listar(): List<Garcom>
+      -- Métodos Auxiliares --
+      - mapearGarcom(Map<String, Object>): Garcom
     }
 
     class MesaController {
-        + salvar(mesa: Mesa) : boolean
-        + alterar(mesa: Mesa) : boolean
-        + excluir(codigo: int) : boolean
-        + listar() : List<Mesa>
-    }
-
-    class PratoController {
-        + salvar(prato: Prato) : boolean
-        + alterar(prato: Prato) : boolean
-        + excluir(codigo: int) : boolean
-        + listar() : List<Prato>
+      -- Dependências --
+      - sql: SQLController
+      -- Operações CRUD --
+      + salvar(Mesa): boolean
+      + alterar(Mesa): boolean
+      + excluir(int): boolean
+      + buscarPorCodigo(int): Mesa
+      + listar(): List<Mesa>
+      -- Métodos Auxiliares --
+      - mapearMesa(Map<String, Object>): Mesa
     }
 
     class PedidoController {
-        + novoPedido(pedido: Pedido) : boolean
-        + adicionarItem(pedido: Pedido, item: ItemPedido) : boolean
-        + removerItem(pedido: Pedido, item: ItemPedido) : boolean
-        + encerrarPedido(pedido: Pedido) : boolean
-        + listar() : List<Pedido>
+      -- Dependências --
+      - sql: SQLController
+      - clienteController: ClienteController
+      - garcomController: GarcomController
+      - mesaController: MesaController
+      - pratoController: PratoController
+      -- Operações CRUD --
+      + novoPedido(Pedido): int
+      + alterarPedido(Pedido): boolean
+      + excluirPedido(int): boolean
+      + buscarPorCodigo(int): Pedido
+      + listar(): List<Pedido>
+      -- Gerenciamento de Itens --
+      + adicionarItem(Pedido, ItemPedido): boolean
+      + removerItem(Pedido, ItemPedido): boolean
+      -- Métodos Auxiliares --
+      - mapearPedido(Map<String, Object>): Pedido
+      - buscarItensPorPedido(int): List<ItemPedido>
     }
 
-    class ControladoraInterface {
-        + main(args: String[])
-        ..
-        - configurarMenu(menuBar: JMenuBar, frame: FramePrincipal)
-        - inicializarFormularios(frame: FramePrincipal,
-                                 cc: ClienteController,
-                                 gc: GarcomController,
-                                 mc: MesaController,
-                                 pc: PratoController,
-                                 pedc: PedidoController)
+    class PratoController {
+      -- Dependências --
+      - sql: SQLController
+      -- Operações CRUD --
+      + salvar(Prato): boolean
+      + alterar(Prato): boolean
+      + excluir(int): boolean
+      + buscarPorCodigo(int): Prato
+      + listar(): List<Prato>
+      -- Métodos Auxiliares --
+      - mapearPrato(Map<String, Object>): Prato
     }
 }
-
-note right of PedidoController
-    removerItem necessita de pedido: Pedido
-    pois ItemPedido no possui referncia
-    ao pedido_id na tabela ItemPedido
-    (PK composta: pedido_id + prato_id)
-end note
 
 '===============================================================
 '                  CAMADA DE DADOS (DATA ACCESS)
 '===============================================================
 frame "Dados" as fda <<Database>> {
-
     class SQLController {
-        + {static} getInstance() : SQLController
-        + getConnection() : Connection
-        + executeUpdate(sql: String, params: Object[]) : int
-        + executeQuery(sql: String, params: Object[]) : List<Map<String, Object>>
-        + close()
+      -- Configuração do Banco de Dados --
+      - CONFIG_ARQUIVO: String
+      - URL: String
+      - USUARIO: String
+      - SENHA: String
+      -- Controle da Instância e Conexão --
+      - INSTANCIA: SQLController
+      - conexao: Connection
+      --
+      + getInstance(): SQLController
+      + getConnection(): Connection
+      -- Operações SQL --
+      + executeUpdate(String, Object[]): int
+      + executeInsert(String, Object[]): int
+      + executeQuery(String, Object[]): List<Map<String, Object>>
+      - definirParametros(PreparedStatement, Object[]): void
+      -- Encerramento --
+      + close(): void
     }
 }
 
@@ -226,138 +349,136 @@ frame "Dados" as fda <<Database>> {
 '===============================================================
 frame "Entidades" as fen <<Folder>> {
 
-    class Gerente {
-        - codigo: int
-        --
-        - nome: String
-        - cidade: String
-    }
-
     class Cliente {
-        - codigo: int
-        --
-        - nome: String
-        - cidade: String
-        - celular: String
-        - email: String
-        ..
-        + getCodigo() : int
-        + setCodigo(codigo: int)
-        + getNome() : String
-        + setNome(nome: String)
-        + getCidade() : String
-        + setCidade(cidade: String)
-        + getCelular() : String
-        + setCelular(celular: String)
-        + getEmail() : String
-        + setEmail(email: String)
+      - codigo: int
+      --
+      - celular: String
+      - email: String
+      - nome: String
+      - cidade: String
+      -- Getters & Setters --
+      + getEmail(): String
+      + getCodigo(): int
+      + getNome(): String
+      + setCodigo(int): void
+      + setNome(String): void
+      + setCelular(String): void
+      + getCidade(): String
+      + getCelular(): String
+      + setCidade(String): void
+      + setEmail(String): void
+      -- Auxiliares --
+      + toString(): String
     }
-
-    class Mesa {
-        - codigo: int
-        --
-        - quantidadeLugares: int
-        - setor: String
-        - status: StatusMesa
-        ..
-        + getCodigo() : int
-        + setCodigo(codigo: int)
-        + getQuantidadeLugares() : int
-        + setQuantidadeLugares(quantidadeLugares: int)
-        + getSetor() : String
-        + setSetor(setor: String)
-        + getStatus() : StatusMesa
-        + setStatus(status: StatusMesa)
-    }
-
     class Garcom {
-        - codigo: int
-        --
-        - nome: String
-        - telefone: String
-        - cpf: String
-        - salario: double
-        - turno: TurnosTrabalho
-        ..
-        + getCodigo() : int
-        + setCodigo(codigo: int)
-        + getNome() : String
-        + setNome(nome: String)
-        + getTelefone() : String
-        + setTelefone(telefone: String)
-        + getCpf() : String
-        + setCpf(cpf: String)
-        + getSalario() : double
-        + setSalario(salario: double)
-        + getTurno() : TurnosTrabalho
-        + setTurno(turno: TurnosTrabalho)
+      - codigo: int
+      --
+      - nome: String
+      - cpf: String
+      - turno: TurnosTrabalho
+      - telefone: String
+      - salario: double
+      -- Getters & Setters --
+      + getNome(): String
+      + setSalario(double): void
+      + getTelefone(): String
+      + getCodigo(): int
+      + setCodigo(int): void
+      + getTurno(): TurnosTrabalho
+      + getSalario(): double
+      + setCpf(String): void
+      + getCpf(): String
+      + setTurno(TurnosTrabalho): void
+      + setNome(String): void
+      + setTelefone(String): void
+      -- Auxiliares --
+      + toString(): String
     }
-
-    class Pedido {
-        - codigo: int
-        --
-        - data: LocalDate
-        - status: StatusPedido
-        - cliente: Cliente
-        - garcom: Garcom
-        - mesa: Mesa
-        - itens: List<ItemPedido>
-        ..
-        + getCodigo() : int
-        + setCodigo(codigo: int)
-        + getData() : LocalDate
-        + setData(data: LocalDate)
-        + getStatus() : StatusPedido
-        + setStatus(status: StatusPedido)
-        + getCliente() : Cliente
-        + setCliente(cliente: Cliente)
-        + getGarcom() : Garcom
-        + setGarcom(garcom: Garcom)
-        + getMesa() : Mesa
-        + setMesa(mesa: Mesa)
-        + getItens() : List<ItemPedido>
-        + setItens(itens: List<ItemPedido>)
-        + calcularTotal() : double
-    }
-
     class ItemPedido {
-        - quantidade: int
-        - precoUnitario: double
-        - subtotal: double
-        - prato: Prato
-        ..
-        + getQuantidade() : int
-        + setQuantidade(quantidade: int)
-        + getPrecoUnitario() : double
-        + setPrecoUnitario(precoUnitario: double)
-        + getSubtotal() : double
-        + getPrato() : Prato
-        + setPrato(prato: Prato)
+      - quantidade: int
+      - subtotal: double
+      - precoUnitario: double
+      - prato: Prato
+      -- Getters & Setters --
+      + setPrato(Prato): void
+      + getPrato(): Prato
+      + getQuantidade(): int
+      + setQuantidade(int): void
+      + setPrecoUnitario(double): void
+      + getSubtotal(): double
+      + getPrecoUnitario(): double
+      -- Auxiliares --
+      - recalcularSubtotal(): void
+      + toString(): String
     }
-
+    class Mesa {
+      - codigo: int
+      --
+      - setor: String
+      - quantidadeLugares: int
+      - status: StatusMesa
+      -- Getters & Setters --
+      + getSetor(): String
+      + getQuantidadeLugares(): int
+      + setStatus(StatusMesa): void
+      + getStatus(): StatusMesa
+      + setCodigo(int): void
+      + setSetor(String): void
+      + setQuantidadeLugares(int): void
+      + getCodigo(): int
+      -- Auxiliares --
+      + toString(): String
+    }
+    class Pedido {
+      - codigo: int
+      --
+      - status: StatusPedido
+      - itens: List<ItemPedido>
+      - data: LocalDate
+      - garcom: Garcom
+      - mesa: Mesa
+      - cliente: Cliente
+      -- Getters & Setters --
+      + setCliente(Cliente): void
+      + setMesa(Mesa): void
+      + getGarcom(): Garcom
+      + setGarcom(Garcom): void
+      + getCliente(): Cliente
+      + setStatus(StatusPedido): void
+      + getMesa(): Mesa
+      + getData(): LocalDate
+      + addItem(ItemPedido): void
+      + getCodigo(): int
+      + setItens(List<ItemPedido>): void
+      + getStatus(): StatusPedido
+      + setData(LocalDate): void
+      + getItens(): List<ItemPedido>
+      + setCodigo(int): void
+      -- Auxiliares --
+      + calcularTotal(): double
+      + toString(): String
+    }
     class Prato {
-        - codigo: int
-        --
-        - nome: String
-        - descricao: String
-        - tipo: TiposPrato
-        - preco: double
-        ..
-        + getCodigo() : int
-        + setCodigo(codigo: int)
-        + getNome() : String
-        + setNome(nome: String)
-        + getDescricao() : String
-        + setDescricao(descricao: String)
-        + getTipo() : TiposPrato
-        + setTipo(tipo: TiposPrato)
-        + getPreco() : double
-        + setPreco(preco: double)
+      - codigo: int
+      --
+      - nome: String
+      - descricao: String
+      - tipo: TiposPrato
+      - preco: double
+      -- Getters & Setters --
+      + setPreco(double): void
+      + setNome(String): void
+      + getTipo(): TiposPrato
+      + setTipo(TiposPrato): void
+      + setDescricao(String): void
+      + getCodigo(): int
+      + setCodigo(int): void
+      + getDescricao(): String
+      + getPreco(): double
+      + getNome(): String
+      -- Auxiliares --
+      + toString(): String
     }
-    note right of ItemPedido
-        Necessário para manter o preço do prato no momento da compra
-        e lidar com mais de um prato do mesmo tipo por pedido
-    end note
 }
 
 fenum -[hidden]down----> fap
@@ -392,6 +513,12 @@ MesaForm    ..> MesaController   : chama >
 PratoForm   ..> PratoController  : chama >
 PedidoForm  ..> PedidoController : chama >
 
+' PedidoForm usa controllers diretamente para popular combos
+PedidoForm ..> ClienteController : usa >
+PedidoForm ..> GarcomController : usa >
+PedidoForm ..> MesaController : usa >
+PedidoForm ..> PratoController : usa >
+
 '''''''''''''''''''''''''''''''''''''''''''''''''
 ' DO CONTROLE PARA OS DADOS
 '''''''''''''''''''''''''''''''''''''''''''''''''
@@ -411,21 +538,23 @@ PratoController   ..> Prato       : opera >
 PedidoController  ..> Pedido      : opera >
 PedidoController  ..> ItemPedido  : opera >
 
+' PedidoController delega consultas de entidades relacionadas
+PedidoController ..> ClienteController : delega >
+PedidoController ..> GarcomController : delega >
+PedidoController ..> MesaController : delega >
+PedidoController ..> PratoController : delega >
+
 '''''''''''''''''''''''''''''''''''''''''''''''''
 ' CONTROLADORA → CRIA TUDO
 '''''''''''''''''''''''''''''''''''''''''''''''''
-ControladoraInterface ..> FramePrincipal    : cria >
-ControladoraInterface ..> ClienteForm       : cria >
-ControladoraInterface ..> GarcomForm        : cria >
-ControladoraInterface ..> MesaForm          : cria >
-ControladoraInterface ..> PratoForm         : cria >
-ControladoraInterface ..> PedidoForm        : cria >
-ControladoraInterface ..> ClienteController : cria >
-ControladoraInterface ..> GarcomController  : cria >
-ControladoraInterface ..> MesaController    : cria >
-ControladoraInterface ..> PratoController   : cria >
-ControladoraInterface ..> PedidoController  : cria >
-ControladoraInterface ..> SQLController     : obtém instância
+InterfaceController ..> FramePrincipal    : cria >
+InterfaceController ..> ClienteForm       : cria >
+InterfaceController ..> GarcomForm        : cria >
+InterfaceController ..> MesaForm          : cria >
+InterfaceController ..> PratoForm         : cria >
+InterfaceController ..> PedidoForm       : cria  >
+InterfaceController ..> SQLController     : obtém instância >
+InterfaceController ..> PedidoController : cria  >
 
 '''''''''''''''''''''''''''''''''''''''''''''''''
 ' ASSOCIAÇÕES ENTRE ENTIDADES

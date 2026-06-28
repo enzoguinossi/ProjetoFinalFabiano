@@ -25,7 +25,6 @@ public class MesaController {
         int linhas = this.sql.executeUpdate(sql, params);
         return linhas > 0;
     }
-
     public boolean alterar(Mesa mesa) {
         String sql = "UPDATE Mesa SET quantidadeLugares = ?, setor = ?, status = ? WHERE codigo = ?";
         Object[] params = {
@@ -49,6 +48,14 @@ public class MesaController {
         String sql = "SELECT * FROM Mesa";
         List<Map<String, Object>> linhas = this.sql.executeQuery(sql, null);
         return linhas.stream().map(this::mapearMesa).toList();
+    }
+
+    public Mesa buscarPorCodigo(int codigo) {
+        String sql = "SELECT * FROM Mesa WHERE codigo = ?";
+        Object[] params = { codigo };
+        List<Map<String, Object>> linhas = this.sql.executeQuery(sql, params);
+        if (linhas.isEmpty()) return null;
+        return mapearMesa(linhas.get(0));
     }
 
     private Mesa mapearMesa(Map<String, Object> linha) {

@@ -53,6 +53,14 @@ public class PratoController {
         return linhas.stream().map(this::mapearPrato).toList();
     }
 
+    public Prato buscarPorCodigo(int codigo) {
+        String sql = "SELECT * FROM Prato WHERE codigo = ?";
+        Object[] params = { codigo };
+        List<Map<String, Object>> linhas = this.sql.executeQuery(sql, params);
+        if (linhas.isEmpty()) return null;
+        return mapearPrato(linhas.get(0));
+    }
+
     private Prato mapearPrato(Map<String, Object> linha) {
         Prato p = new Prato();
         p.setCodigo(((Number) linha.get("codigo")).intValue());

@@ -1,9 +1,13 @@
 USE projeto_final;
 
 INSERT INTO Cliente (nome, cidade, celular, email) VALUES
-    ('João Silva', 'Niterói', '21999990001', 'joao.silva@email.com'),
-    ('Maria Oliveira', 'Rio de Janeiro', '21999990002', 'maria.oliveira@email.com'),
-    ('Carlos Souza', 'São Gonçalo', '21999990003', 'carlos.souza@email.com');
+    ('Enzo Guinossi', 'Teresópolis', '21999990001', 'enzo@email.com'),
+    ('Thiago Rocha', 'Teresópolis', '21999990002', 'thiago.rocha@email.com'),
+    ('Ruan Nogueira', 'Teresópolis', '21999990003', 'ruan.nogueira@email.com'),
+    ('Fabiano Javacoder', 'Teresópolis', '21999990004', 'fabiano.faetec@email.com'),
+    ('Gabriel Carrijo', 'Teresópolis', '21999990005', 'clarencio@email.com'),
+    ('Diego', 'Teresópolis', '21999990006', 'diego@email.com'),
+    ('Diego', 'Teresópolis', '21999990007', 'diego@email.com');;
 
 INSERT INTO Garcom (nome, telefone, cpf, salario, turno) VALUES
     ('Ana Pereira', '21988880001', '12345678901', 2500.00, 'MANHA'),

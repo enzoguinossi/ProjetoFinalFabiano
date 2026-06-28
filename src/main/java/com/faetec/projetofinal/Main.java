@@ -1,10 +1,10 @@
 package com.faetec.projetofinal;
 
-import com.faetec.projetofinal.controller.ControladoraInterface;
+import com.faetec.projetofinal.controller.InterfaceController;
 
 public class Main {
 
     public static void main(String[] args) {
-        ControladoraInterface.main(args);
+        InterfaceController.main(args);
     }
 }

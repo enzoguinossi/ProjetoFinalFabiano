@@ -5,6 +5,8 @@ import java.io.InputStream;
 import java.sql.*;
 import java.util.*;
 
+import static java.sql.Statement.RETURN_GENERATED_KEYS;
+
 public class SQLController {
 
     private static final String CONFIG_ARQUIVO = "/config.properties";
@@ -48,11 +50,24 @@ public class SQLController {
     }
 
     public int executeUpdate(String sql, Object[] params) {
-        try (PreparedStatement stmt = getConnection().prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (PreparedStatement stmt = getConnection().prepareStatement(sql)) {
             definirParametros(stmt, params);
             return stmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao executar update: " + sql, e);
+        }
+    }
+
+    public int executeInsert(String sql, Object[] params) {
+        try (PreparedStatement stmt = getConnection().prepareStatement(sql, RETURN_GENERATED_KEYS)) {
+            definirParametros(stmt, params);
+            stmt.executeUpdate();
+            try (ResultSet rs = stmt.getGeneratedKeys()) {
+                if (rs.next()) return rs.getInt(1);
+            }
+            return -1;
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao executar insert: " + sql, e);
         }
     }
 

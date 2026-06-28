@@ -57,7 +57,7 @@ public class ClienteController {
         Object[] params = { codigo };
         List<Map<String, Object>> linhas = this.sql.executeQuery(sql, params);
         if (linhas.isEmpty()) return null;
-        return mapearCliente(linhas.get(0));
+        return mapearCliente(linhas.getFirst());
     }
 
     private Cliente mapearCliente(Map<String, Object> linha) {

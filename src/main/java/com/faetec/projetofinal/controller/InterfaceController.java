@@ -12,7 +12,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 
-public class ControladoraInterface {
+public class InterfaceController {
 
     public static void main(String[] args) {
         SQLController sql = SQLController.getInstance();
@@ -21,7 +21,8 @@ public class ControladoraInterface {
         GarcomController garcomController = new GarcomController(sql);
         MesaController mesaController = new MesaController(sql);
         PratoController pratoController = new PratoController(sql);
-        PedidoController pedidoController = new PedidoController(sql);
+        PedidoController pedidoController = new PedidoController(sql,
+                clienteController, garcomController, mesaController, pratoController);
 
         FramePrincipal frame = new FramePrincipal();
         configurarMenu(frame.getJMenuBar(), frame);
@@ -45,7 +46,7 @@ public class ControladoraInterface {
         itemClientes.addActionListener(e -> frame.exibirFormulario("clientes"));
         cadastros.add(itemClientes);
 
-        JMenuItem itemGarcons = new JMenuItem("Gar\u00e7ons");
+        JMenuItem itemGarcons = new JMenuItem("Garçons");
         itemGarcons.addActionListener(e -> frame.exibirFormulario("garcons"));
         cadastros.add(itemGarcons);
 
@@ -68,7 +69,7 @@ public class ControladoraInterface {
         JMenu ajuda = new JMenu("Ajuda");
         JMenuItem sobre = new JMenuItem("Sobre...");
         sobre.addActionListener(e -> JOptionPane.showMessageDialog(frame,
-                "Software Gerenciamento Restaurante\nVers\u00e3o 1.0"));
+                "Software Gerenciamento Restaurante\nVersão 1.0"));
         ajuda.add(sobre);
         menuBar.add(ajuda);
     }
@@ -91,7 +92,8 @@ public class ControladoraInterface {
         PratoForm pratoForm = new PratoForm(pratoController);
         frame.adicionarFormulario("pratos", pratoForm.getPnlBody(), pratoForm.getPnlBotoes());
 
-        PedidoForm pedidoForm = new PedidoForm(pedidoController);
+        PedidoForm pedidoForm = new PedidoForm(pedidoController, clienteController,
+                garcomController, mesaController, pratoController);
         frame.adicionarFormulario("pedidos", pedidoForm.getPnlBody(), pedidoForm.getPnlBotoes());
     }
 }
