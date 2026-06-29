@@ -1,3 +1,44 @@
 @startuml
+'skinparam linetype ortho
+left to right direction
+actor Gerente as GE
+actor Garçom as GA
 
+rectangle Sistema {
+
+    package "Garçom" {
+        usecase "Registrar Pedido" as CADPED
+        usecase "Adicionar pratos ao pedido" as ADICIONAR
+        usecase "Encerrar pedido" as ENCERRAR
+        usecase "Calcular total do pedido" as SUMTOTALP
+        usecase "Consultar pedidos pendentes" as GETPEDPEN
+        usecase "Cadastrar cliente" as CADCLI
+
+    }
+
+    package "Gerente" {
+        usecase "Cadastrar prato" as CADPRA
+        usecase "Cadastrar mesa" as CADMES
+        usecase "Cadastrar garçom" as CADGAR
+        usecase "Consultar pratos servidos" as GETPRASER
+        usecase "Consultar garçons por turno" as GETGARTUR
+        usecase "Consultar clientes por cidade" as GETCLICID
+        usecase "Consultar pedidos por mês" as GETPEDMES
+    }
+}
+
+GA --> CADPED
+GA --> ADICIONAR
+GA --> ENCERRAR
+GA --> SUMTOTALP
+GA --> GETPEDPEN
+GA --> CADCLI
+
+CADPRA <--- GE
+CADMES <--- GE
+CADGAR <--- GE
+GETPRASER <--- GE
+GETGARTUR <--- GE
+GETCLICID <--- GE
+GETPEDMES <--- GE
 @enduml
