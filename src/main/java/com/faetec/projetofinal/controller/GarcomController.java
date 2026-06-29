@@ -29,21 +29,21 @@ public class GarcomController {
     }
 
     public boolean alterar(Garcom garcom) {
-        String sql = "UPDATE Garcom SET nome = ?, telefone = ?, cpf = ?, salario = ?, turno = ? WHERE codigo = ?";
+        String sql = "UPDATE Garcom SET nome = ?, telefone = ?, cpf = ?, salario = ?, turno = ? WHERE garcom_id = ?";
         Object[] params = {
                 garcom.getNome(),
                 garcom.getTelefone(),
                 garcom.getCpf(),
                 garcom.getSalario(),
                 garcom.getTurno().name(),
-                garcom.getCodigo()
+                garcom.getGarcomId()
         };
         int linhas = this.sql.executeUpdate(sql, params);
         return linhas > 0;
     }
 
     public boolean excluir(int codigo) {
-        String sql = "DELETE FROM Garcom WHERE codigo = ?";
+        String sql = "DELETE FROM Garcom WHERE garcom_id = ?";
         Object[] params = { codigo };
         int linhas = this.sql.executeUpdate(sql, params);
         return linhas > 0;
@@ -56,16 +56,16 @@ public class GarcomController {
     }
 
     public Garcom buscarPorCodigo(int codigo) {
-        String sql = "SELECT * FROM Garcom WHERE codigo = ?";
+        String sql = "SELECT * FROM Garcom WHERE garcom_id = ?";
         Object[] params = { codigo };
         List<Map<String, Object>> linhas = this.sql.executeQuery(sql, params);
         if (linhas.isEmpty()) return null;
-        return mapearGarcom(linhas.get(0));
+        return mapearGarcom(linhas.getFirst());
     }
 
     private Garcom mapearGarcom(Map<String, Object> linha) {
         Garcom g = new Garcom();
-        g.setCodigo(((Number) linha.get("codigo")).intValue());
+        g.setGarcomId(((Number) linha.get("garcom_id")).intValue());
         g.setNome((String) linha.get("nome"));
         g.setTelefone((String) linha.get("telefone"));
         g.setCpf((String) linha.get("cpf"));

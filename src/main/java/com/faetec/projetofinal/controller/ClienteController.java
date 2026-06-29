@@ -27,20 +27,20 @@ public class ClienteController {
     }
 
     public boolean alterar(Cliente cliente) {
-        String sql = "UPDATE Cliente SET nome = ?, cidade = ?, celular = ?, email = ? WHERE codigo = ?";
+        String sql = "UPDATE Cliente SET nome = ?, cidade = ?, celular = ?, email = ? WHERE cliente_id = ?";
         Object[] params = {
                 cliente.getNome(),
                 cliente.getCidade(),
                 cliente.getCelular(),
                 cliente.getEmail(),
-                cliente.getCodigo()
+                cliente.getClienteId()
         };
         int linhas = this.sql.executeUpdate(sql, params);
         return linhas > 0;
     }
 
     public boolean excluir(int codigo) {
-        String sql = "DELETE FROM Cliente WHERE codigo = ?";
+        String sql = "DELETE FROM Cliente WHERE cliente_id = ?";
         Object[] params = { codigo };
         int linhas = this.sql.executeUpdate(sql, params);
         return linhas > 0;
@@ -53,7 +53,7 @@ public class ClienteController {
     }
 
     public Cliente buscarPorCodigo(int codigo) {
-        String sql = "SELECT * FROM Cliente WHERE codigo = ?";
+        String sql = "SELECT * FROM Cliente WHERE cliente_id = ?";
         Object[] params = { codigo };
         List<Map<String, Object>> linhas = this.sql.executeQuery(sql, params);
         if (linhas.isEmpty()) return null;
@@ -62,7 +62,7 @@ public class ClienteController {
 
     private Cliente mapearCliente(Map<String, Object> linha) {
         Cliente c = new Cliente();
-        c.setCodigo(((Number) linha.get("codigo")).intValue());
+        c.setClienteId(((Number) linha.get("cliente_id")).intValue());
         c.setNome((String) linha.get("nome"));
         c.setCidade((String) linha.get("cidade"));
         c.setCelular((String) linha.get("celular"));

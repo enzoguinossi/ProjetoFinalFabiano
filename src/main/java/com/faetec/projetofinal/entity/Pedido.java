@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class Pedido {
-    private int codigo;
+    private int pedidoId;
     private LocalDate data;
     private StatusPedido status;
     private Cliente cliente;
@@ -14,8 +14,8 @@ public class Pedido {
 
     public Pedido() {}
 
-    public Pedido(int codigo, LocalDate data, StatusPedido status, Cliente cliente, Garcom garcom, Mesa mesa) {
-        this.codigo = codigo;
+    public Pedido(int pedidoId, LocalDate data, StatusPedido status, Cliente cliente, Garcom garcom, Mesa mesa) {
+        this.pedidoId = pedidoId;
         this.data = data;
         this.status = status;
         this.cliente = cliente;
@@ -29,8 +29,8 @@ public class Pedido {
                 .sum();
     }
 
-    public int getCodigo() { return codigo; }
-    public void setCodigo(int codigo) { this.codigo = codigo; }
+    public int getPedidoId() { return pedidoId; }
+    public void setPedidoId(int pedidoId) { this.pedidoId = pedidoId; }
 
     public LocalDate getData() { return data; }
     public void setData(LocalDate data) { this.data = data; }
@@ -54,12 +54,12 @@ public class Pedido {
     @Override
     public String toString() {
         return "Pedido{" +
-                "codigo=" + codigo +
+                "pedidoId=" + pedidoId +
                 ", data=" + data +
                 ", status=" + status +
                 ", cliente=" + (cliente != null ? cliente.getNome() : null) +
                 ", garcom=" + (garcom != null ? garcom.getNome() : null) +
-                ", mesa=" + (mesa != null ? mesa.getCodigo() : null) +
+                ", mesa=" + (mesa != null ? mesa.getMesaId() : null) +
                 ", itens=" + (itens != null ? itens.size() : 0) +
                 ", total=" + calcularTotal() +
                 '}';

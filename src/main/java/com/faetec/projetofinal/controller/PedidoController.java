@@ -34,9 +34,9 @@ public class PedidoController {
         Object[] params = {
                 Date.valueOf(pedido.getData()),
                 pedido.getStatus().name(),
-                pedido.getCliente().getCodigo(),
-                pedido.getGarcom().getCodigo(),
-                pedido.getMesa().getCodigo()
+                pedido.getCliente().getClienteId(),
+                pedido.getGarcom().getGarcomId(),
+                pedido.getMesa().getMesaId()
         };
         return this.sql.executeInsert(sql, params);
     }
@@ -44,8 +44,8 @@ public class PedidoController {
     public boolean adicionarItem(Pedido pedido, ItemPedido item) {
         String sql = "INSERT INTO ItemPedido (pedido_id, prato_id, quantidade, precoUnitario, subtotal) VALUES (?, ?, ?, ?, ?)";
         Object[] params = {
-                pedido.getCodigo(),
-                item.getPrato().getCodigo(),
+                pedido.getPedidoId(),
+                item.getPrato().getPratoId(),
                 item.getQuantidade(),
                 item.getPrecoUnitario(),
                 item.getSubtotal()
@@ -57,21 +57,21 @@ public class PedidoController {
     public boolean removerItem(Pedido pedido, ItemPedido item) {
         String sql = "DELETE FROM ItemPedido WHERE pedido_id = ? AND prato_id = ?";
         Object[] params = {
-                pedido.getCodigo(),
-                item.getPrato().getCodigo()
+                pedido.getPedidoId(),
+                item.getPrato().getPratoId()
         };
         int linhas = this.sql.executeUpdate(sql, params);
         return linhas > 0;
     }
 
     public boolean alterarPedido(Pedido pedido) {
-        String sql = "UPDATE Pedido SET cliente_id = ?, garcom_id = ?, mesa_id = ?, status = ? WHERE codigo = ?";
+        String sql = "UPDATE Pedido SET cliente_id = ?, garcom_id = ?, mesa_id = ?, status = ? WHERE pedido_id = ?";
         Object[] params = {
-                pedido.getCliente().getCodigo(),
-                pedido.getGarcom().getCodigo(),
-                pedido.getMesa().getCodigo(),
+                pedido.getCliente().getClienteId(),
+                pedido.getGarcom().getGarcomId(),
+                pedido.getMesa().getMesaId(),
                 pedido.getStatus().name(),
-                pedido.getCodigo()
+                pedido.getPedidoId()
         };
         int linhas = this.sql.executeUpdate(sql, params);
         return linhas > 0;
@@ -80,7 +80,7 @@ public class PedidoController {
     public boolean excluirPedido(int codigo) {
         String delItens = "DELETE FROM ItemPedido WHERE pedido_id = ?";
         this.sql.executeUpdate(delItens, new Object[]{codigo});
-        String sql = "DELETE FROM Pedido WHERE codigo = ?";
+        String sql = "DELETE FROM Pedido WHERE pedido_id = ?";
         int linhas = this.sql.executeUpdate(sql, new Object[]{codigo});
         return linhas > 0;
     }
@@ -96,16 +96,16 @@ public class PedidoController {
     }
 
     public Pedido buscarPorCodigo(int codigo) {
-        String sql = "SELECT * FROM Pedido WHERE codigo = ?";
+        String sql = "SELECT * FROM Pedido WHERE pedido_id = ?";
         Object[] params = { codigo };
         List<Map<String, Object>> linhas = this.sql.executeQuery(sql, params);
         if (linhas.isEmpty()) return null;
-        return mapearPedido(linhas.get(0));
+        return mapearPedido(linhas.getFirst());
     }
 
     private Pedido mapearPedido(Map<String, Object> linha) {
         Pedido p = new Pedido();
-        p.setCodigo(((Number) linha.get("codigo")).intValue());
+        p.setPedidoId(((Number) linha.get("pedido_id")).intValue());
         p.setData(((Date) linha.get("data")).toLocalDate());
         p.setStatus(StatusPedido.valueOf((String) linha.get("status")));
 
@@ -117,7 +117,7 @@ public class PedidoController {
         p.setGarcom(garcomController.buscarPorCodigo(garcomId));
         p.setMesa(mesaController.buscarPorCodigo(mesaId));
 
-        p.setItens(buscarItensPorPedido(p.getCodigo()));
+        p.setItens(buscarItensPorPedido(p.getPedidoId()));
 
         return p;
     }

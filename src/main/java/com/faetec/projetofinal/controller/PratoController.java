@@ -28,20 +28,20 @@ public class PratoController {
     }
 
     public boolean alterar(Prato prato) {
-        String sql = "UPDATE Prato SET nome = ?, descricao = ?, tipo = ?, preco = ? WHERE codigo = ?";
+        String sql = "UPDATE Prato SET nome = ?, descricao = ?, tipo = ?, preco = ? WHERE prato_id = ?";
         Object[] params = {
                 prato.getNome(),
                 prato.getDescricao(),
                 prato.getTipo().name(),
                 prato.getPreco(),
-                prato.getCodigo()
+                prato.getPratoId()
         };
         int linhas = this.sql.executeUpdate(sql, params);
         return linhas > 0;
     }
 
     public boolean excluir(int codigo) {
-        String sql = "DELETE FROM Prato WHERE codigo = ?";
+        String sql = "DELETE FROM Prato WHERE prato_id = ?";
         Object[] params = { codigo };
         int linhas = this.sql.executeUpdate(sql, params);
         return linhas > 0;
@@ -54,16 +54,16 @@ public class PratoController {
     }
 
     public Prato buscarPorCodigo(int codigo) {
-        String sql = "SELECT * FROM Prato WHERE codigo = ?";
+        String sql = "SELECT * FROM Prato WHERE prato_id = ?";
         Object[] params = { codigo };
         List<Map<String, Object>> linhas = this.sql.executeQuery(sql, params);
         if (linhas.isEmpty()) return null;
-        return mapearPrato(linhas.get(0));
+        return mapearPrato(linhas.getFirst());
     }
 
     private Prato mapearPrato(Map<String, Object> linha) {
         Prato p = new Prato();
-        p.setCodigo(((Number) linha.get("codigo")).intValue());
+        p.setPratoId(((Number) linha.get("prato_id")).intValue());
         p.setNome((String) linha.get("nome"));
         p.setDescricao((String) linha.get("descricao"));
         p.setTipo(TiposPrato.valueOf((String) linha.get("tipo")));

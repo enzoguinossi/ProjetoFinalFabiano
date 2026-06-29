@@ -1,7 +1,7 @@
 package com.faetec.projetofinal.entity;
 
 public class Prato {
-    private int codigo;
+    private int pratoId;
     private String nome;
     private String descricao;
     private TiposPrato tipo;
@@ -9,16 +9,16 @@ public class Prato {
 
     public Prato() {}
 
-    public Prato(int codigo, String nome, String descricao, TiposPrato tipo, double preco) {
-        this.codigo = codigo;
+    public Prato(int pratoId, String nome, String descricao, TiposPrato tipo, double preco) {
+        this.pratoId = pratoId;
         this.nome = nome;
         this.descricao = descricao;
         this.tipo = tipo;
         this.preco = preco;
     }
 
-    public int getCodigo() { return codigo; }
-    public void setCodigo(int codigo) { this.codigo = codigo; }
+    public int getPratoId() { return pratoId; }
+    public void setPratoId(int pratoId) { this.pratoId = pratoId; }
 
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
@@ -35,7 +35,7 @@ public class Prato {
     @Override
     public String toString() {
         return "Prato{" +
-                "codigo=" + codigo +
+                "pratoId=" + pratoId +
                 ", nome='" + nome + '\'' +
                 ", descricao='" + descricao + '\'' +
                 ", tipo=" + tipo +

@@ -76,7 +76,7 @@ public class PratoForm implements FormularioBase {
         if (txtCodigo.getText().isEmpty()) return;
         if (!validarCampos()) return;
         Prato prato = new Prato();
-        prato.setCodigo(Integer.parseInt(txtCodigo.getText()));
+        prato.setPratoId(Integer.parseInt(txtCodigo.getText()));
         prato.setNome(txtNome.getText().trim());
         prato.setDescricao(txtDescricao.getText().trim());
         prato.setTipo((TiposPrato) cmbTipo.getSelectedItem());
@@ -107,7 +107,7 @@ public class PratoForm implements FormularioBase {
         };
         for (Prato p : lista) {
             model.addRow(new Object[]{
-                    p.getCodigo(), p.getNome(), p.getDescricao(),
+                    p.getPratoId(), p.getNome(), p.getDescricao(),
                     p.getTipo().name(), p.getPreco()
             });
         }

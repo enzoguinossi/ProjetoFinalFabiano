@@ -350,7 +350,7 @@ frame "Dados" as fda <<Database>> {
 frame "Entidades" as fen <<Folder>> {
 
     class Cliente {
-      - codigo: int
+      - clienteId: int
       --
       - celular: String
       - email: String
@@ -358,9 +358,9 @@ frame "Entidades" as fen <<Folder>> {
       - cidade: String
       -- Getters & Setters --
       + getEmail(): String
-      + getCodigo(): int
+      + getClienteId(): int
       + getNome(): String
-      + setCodigo(int): void
+      + setClienteId(int): void
       + setNome(String): void
       + setCelular(String): void
       + getCidade(): String
@@ -371,7 +371,7 @@ frame "Entidades" as fen <<Folder>> {
       + toString(): String
     }
     class Garcom {
-      - codigo: int
+      - garcomId: int
       --
       - nome: String
       - cpf: String
@@ -382,8 +382,8 @@ frame "Entidades" as fen <<Folder>> {
       + getNome(): String
       + setSalario(double): void
       + getTelefone(): String
-      + getCodigo(): int
-      + setCodigo(int): void
+      + getGarcomId(): int
+      + setGarcomId(int): void
       + getTurno(): TurnosTrabalho
       + getSalario(): double
       + setCpf(String): void
@@ -412,7 +412,7 @@ frame "Entidades" as fen <<Folder>> {
       + toString(): String
     }
     class Mesa {
-      - codigo: int
+      - mesaId: int
       --
       - setor: String
       - quantidadeLugares: int
@@ -422,15 +422,15 @@ frame "Entidades" as fen <<Folder>> {
       + getQuantidadeLugares(): int
       + setStatus(StatusMesa): void
       + getStatus(): StatusMesa
-      + setCodigo(int): void
+      + setMesaId(int): void
       + setSetor(String): void
       + setQuantidadeLugares(int): void
-      + getCodigo(): int
+      + getMesaId(): int
       -- Auxiliares --
       + toString(): String
     }
     class Pedido {
-      - codigo: int
+      - pedidoId: int
       --
       - status: StatusPedido
       - itens: List<ItemPedido>
@@ -448,18 +448,18 @@ frame "Entidades" as fen <<Folder>> {
       + getMesa(): Mesa
       + getData(): LocalDate
       + addItem(ItemPedido): void
-      + getCodigo(): int
+      + getPedidoId(): int
       + setItens(List<ItemPedido>): void
       + getStatus(): StatusPedido
       + setData(LocalDate): void
       + getItens(): List<ItemPedido>
-      + setCodigo(int): void
+      + setPedidoId(int): void
       -- Auxiliares --
       + calcularTotal(): double
       + toString(): String
     }
     class Prato {
-      - codigo: int
+      - pratoId: int
       --
       - nome: String
       - descricao: String
@@ -471,8 +471,8 @@ frame "Entidades" as fen <<Folder>> {
       + getTipo(): TiposPrato
       + setTipo(TiposPrato): void
       + setDescricao(String): void
-      + getCodigo(): int
-      + setCodigo(int): void
+      + getPratoId(): int
+      + setPratoId(int): void
       + getDescricao(): String
       + getPreco(): double
       + getNome(): String

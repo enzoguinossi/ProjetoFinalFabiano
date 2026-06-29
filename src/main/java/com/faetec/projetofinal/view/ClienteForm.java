@@ -75,7 +75,7 @@ public class ClienteForm implements FormularioBase {
         if (txtCodigo.getText().isEmpty()) return;
         if (!validarCampos()) return;
         Cliente cliente = new Cliente();
-        cliente.setCodigo(Integer.parseInt(txtCodigo.getText()));
+        cliente.setClienteId(Integer.parseInt(txtCodigo.getText()));
         cliente.setNome(txtNome.getText().trim());
         cliente.setCidade(txtCidade.getText().trim());
         cliente.setCelular(txtCelular.getText().trim());
@@ -106,7 +106,7 @@ public class ClienteForm implements FormularioBase {
         };
         for (Cliente c : lista) {
             model.addRow(new Object[]{
-                    c.getCodigo(), c.getNome(), c.getCidade(),
+                    c.getClienteId(), c.getNome(), c.getCidade(),
                     c.getCelular(), c.getEmail()
             });
         }

@@ -1,22 +1,22 @@
 package com.faetec.projetofinal.entity;
 
 public class Mesa {
-    private int codigo;
+    private int mesaId;
     private int quantidadeLugares;
     private String setor;
     private StatusMesa status;
 
     public Mesa() {}
 
-    public Mesa(int codigo, int quantidadeLugares, String setor, StatusMesa status) {
-        this.codigo = codigo;
+    public Mesa(int mesaId, int quantidadeLugares, String setor, StatusMesa status) {
+        this.mesaId = mesaId;
         this.quantidadeLugares = quantidadeLugares;
         this.setor = setor;
         this.status = status;
     }
 
-    public int getCodigo() { return codigo; }
-    public void setCodigo(int codigo) { this.codigo = codigo; }
+    public int getMesaId() { return mesaId; }
+    public void setMesaId(int mesaId) { this.mesaId = mesaId; }
 
     public int getQuantidadeLugares() { return quantidadeLugares; }
     public void setQuantidadeLugares(int quantidadeLugares) { this.quantidadeLugares = quantidadeLugares; }
@@ -30,7 +30,7 @@ public class Mesa {
     @Override
     public String toString() {
         return "Mesa{" +
-                "codigo=" + codigo +
+                "mesaId=" + mesaId +
                 ", quantidadeLugares=" + quantidadeLugares +
                 ", setor='" + setor + '\'' +
                 ", status=" + status +

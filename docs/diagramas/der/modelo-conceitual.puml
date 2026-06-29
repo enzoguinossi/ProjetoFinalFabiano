@@ -2,7 +2,7 @@
 hide circle
 skinparam linetype ortho
 entity Cliente {
-    * codigo : int <<PK>>
+    * cliente_id : int <<PK>>
     --
     nome : varchar
     cidade : varchar
@@ -11,7 +11,7 @@ entity Cliente {
 }
 
 entity Garcom {
-    * codigo : int <<PK>>
+    * garcom_id : int <<PK>>
     --
     nome : varchar
     telefone : varchar
@@ -21,7 +21,7 @@ entity Garcom {
 }
 
 entity Mesa {
-    * codigo : int <<PK>>
+    * mesa_id : int <<PK>>
     --
     quantidade_lugares : int
     setor : varchar
@@ -29,7 +29,7 @@ entity Mesa {
 }
 
 entity Prato {
-    * codigo : int <<PK>>
+    * prato_id : int <<PK>>
     --
     nome : varchar
     descricao : varchar
@@ -38,7 +38,7 @@ entity Prato {
 }
 
 entity Pedido {
-    * codigo : int <<PK>>
+    * pedido_id : int <<PK>>
     --
     data : date
     status : varchar

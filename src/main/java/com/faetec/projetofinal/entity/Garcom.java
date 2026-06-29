@@ -1,7 +1,7 @@
 package com.faetec.projetofinal.entity;
 
 public class Garcom {
-    private int codigo;
+    private int garcomId;
     private String nome;
     private String telefone;
     private String cpf;
@@ -10,8 +10,8 @@ public class Garcom {
 
     public Garcom() {}
 
-    public Garcom(int codigo, String nome, String telefone, String cpf, double salario, TurnosTrabalho turno) {
-        this.codigo = codigo;
+    public Garcom(int garcomId, String nome, String telefone, String cpf, double salario, TurnosTrabalho turno) {
+        this.garcomId = garcomId;
         this.nome = nome;
         this.telefone = telefone;
         this.cpf = cpf;
@@ -19,8 +19,8 @@ public class Garcom {
         this.turno = turno;
     }
 
-    public int getCodigo() { return codigo; }
-    public void setCodigo(int codigo) { this.codigo = codigo; }
+    public int getGarcomId() { return garcomId; }
+    public void setGarcomId(int garcomId) { this.garcomId = garcomId; }
 
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
@@ -40,7 +40,7 @@ public class Garcom {
     @Override
     public String toString() {
         return "Garcom{" +
-                "codigo=" + codigo +
+                "garcomId=" + garcomId +
                 ", nome='" + nome + '\'' +
                 ", telefone='" + telefone + '\'' +
                 ", cpf='" + cpf + '\'' +

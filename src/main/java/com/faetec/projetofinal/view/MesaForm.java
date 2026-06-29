@@ -77,7 +77,7 @@ public class MesaForm implements FormularioBase {
         if (txtCodigo.getText().isEmpty()) return;
         if (!validarCampos()) return;
         Mesa mesa = new Mesa();
-        mesa.setCodigo(Integer.parseInt(txtCodigo.getText()));
+        mesa.setMesaId(Integer.parseInt(txtCodigo.getText()));
         mesa.setQuantidadeLugares((int) spnQuantidadeLugares.getValue());
         mesa.setSetor(txtSetor.getText().trim());
         mesa.setStatus((StatusMesa) cmbSituacao.getSelectedItem());
@@ -107,7 +107,7 @@ public class MesaForm implements FormularioBase {
         };
         for (Mesa m : lista) {
             model.addRow(new Object[]{
-                    m.getCodigo(), m.getQuantidadeLugares(),
+                    m.getMesaId(), m.getQuantidadeLugares(),
                     m.getSetor(), m.getStatus().name()
             });
         }

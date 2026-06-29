@@ -1,7 +1,7 @@
 package com.faetec.projetofinal.entity;
 
 public class Cliente {
-    private int codigo;
+    private int clienteId;
     private String nome;
     private String cidade;
     private String celular;
@@ -9,16 +9,17 @@ public class Cliente {
 
     public Cliente() {}
 
-    public Cliente(int codigo, String nome, String cidade, String celular, String email) {
-        this.codigo = codigo;
+    public Cliente(int clienteId, String nome, String cidade, String celular, String email) {
+        this.clienteId = clienteId;
         this.nome = nome;
         this.cidade = cidade;
         this.celular = celular;
         this.email = email;
     }
 
-    public int getCodigo() { return codigo; }
-    public void setCodigo(int codigo) { this.codigo = codigo; }
+    public int getClienteId() { return clienteId; }
+
+    public void setClienteId(int clienteId) { this.clienteId = clienteId; }
 
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
@@ -35,7 +36,7 @@ public class Cliente {
     @Override
     public String toString() {
         return "Cliente{" +
-                "codigo=" + codigo +
+                "clienteId=" + clienteId +
                 ", nome='" + nome + '\'' +
                 ", cidade='" + cidade + '\'' +
                 ", celular='" + celular + '\'' +

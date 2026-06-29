@@ -80,7 +80,7 @@ public class GarcomForm implements FormularioBase {
         if (txtCodigo.getText().isEmpty()) return;
         if (!validarCampos()) return;
         Garcom garcom = new Garcom();
-        garcom.setCodigo(Integer.parseInt(txtCodigo.getText()));
+        garcom.setGarcomId(Integer.parseInt(txtCodigo.getText()));
         garcom.setNome(txtNome.getText().trim());
         garcom.setTelefone(txtTelefone.getText().trim());
         garcom.setCpf(txtCPF.getText().trim());
@@ -112,7 +112,7 @@ public class GarcomForm implements FormularioBase {
         };
         for (Garcom g : lista) {
             model.addRow(new Object[]{
-                    g.getCodigo(), g.getNome(), g.getTelefone(),
+                    g.getGarcomId(), g.getNome(), g.getTelefone(),
                     g.getCpf(), g.getSalario(), g.getTurno().name()
             });
         }

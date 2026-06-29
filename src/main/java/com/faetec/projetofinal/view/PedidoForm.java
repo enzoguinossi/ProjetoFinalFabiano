@@ -81,7 +81,7 @@ public class PedidoForm implements FormularioBase {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 if (value instanceof Cliente c) {
-                    value = c.getCodigo() + " - " + c.getNome();
+                    value = c.getClienteId() + " - " + c.getNome();
                 }
                 return super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
             }
@@ -90,7 +90,7 @@ public class PedidoForm implements FormularioBase {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 if (value instanceof Garcom g) {
-                    value = g.getCodigo() + " - " + g.getNome();
+                    value = g.getGarcomId() + " - " + g.getNome();
                 }
                 return super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
             }
@@ -99,7 +99,7 @@ public class PedidoForm implements FormularioBase {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 if (value instanceof Mesa m) {
-                    value = "Mesa " + m.getCodigo() + " - " + m.getSetor();
+                    value = "Mesa " + m.getMesaId() + " - " + m.getSetor();
                 }
                 return super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
             }
@@ -136,7 +136,7 @@ public class PedidoForm implements FormularioBase {
         pedidoAtual = controller.buscarPorCodigo(codigo);
         if (pedidoAtual == null) return;
 
-        txtCodigo.setText(String.valueOf(pedidoAtual.getCodigo()));
+        txtCodigo.setText(String.valueOf(pedidoAtual.getPedidoId()));
         txtData.setText(pedidoAtual.getData().toString());
         cmbStatus.setSelectedItem(pedidoAtual.getStatus());
         cmbCliente.setSelectedItem(pedidoAtual.getCliente());
@@ -156,9 +156,9 @@ public class PedidoForm implements FormularioBase {
             }
         };
         for (Pedido p : pedidos) {
-            String mesa = "Mesa " + p.getMesa().getCodigo();
+            String mesa = "Mesa " + p.getMesa().getMesaId();
             model.addRow(new Object[]{
-                    p.getCodigo(), mesa, p.getStatus().name()
+                    p.getPedidoId(), mesa, p.getStatus().name()
             });
         }
         tblPedidos.setModel(model);
@@ -185,7 +185,7 @@ public class PedidoForm implements FormularioBase {
         }
 
         pedidoAtual = controller.buscarPorCodigo(codigo);
-        txtCodigo.setText(String.valueOf(pedidoAtual.getCodigo()));
+        txtCodigo.setText(String.valueOf(pedidoAtual.getPedidoId()));
         txtData.setText(pedidoAtual.getData().toString());
         cmbStatus.setSelectedItem(pedidoAtual.getStatus());
         atualizarTabelaItens();
@@ -209,7 +209,7 @@ public class PedidoForm implements FormularioBase {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 if (value instanceof Prato p) {
-                    value = p.getCodigo() + " - " + p.getNome() + " (R$ " + String.format("%.2f", p.getPreco()) + ")";
+                    value = p.getPratoId() + " - " + p.getNome() + " (R$ " + String.format("%.2f", p.getPreco()) + ")";
                 }
                 return super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
             }
@@ -232,7 +232,7 @@ public class PedidoForm implements FormularioBase {
 
         ItemPedido item = new ItemPedido(quantidade, prato);
         controller.adicionarItem(pedidoAtual, item);
-        pedidoAtual = controller.buscarPorCodigo(pedidoAtual.getCodigo());
+        pedidoAtual = controller.buscarPorCodigo(pedidoAtual.getPedidoId());
         atualizarTabelaItens();
     }
 
@@ -250,7 +250,7 @@ public class PedidoForm implements FormularioBase {
 
         ItemPedido item = pedidoAtual.getItens().get(row);
         controller.removerItem(pedidoAtual, item);
-        pedidoAtual = controller.buscarPorCodigo(pedidoAtual.getCodigo());
+        pedidoAtual = controller.buscarPorCodigo(pedidoAtual.getPedidoId());
         atualizarTabelaItens();
     }
 
@@ -290,7 +290,7 @@ public class PedidoForm implements FormularioBase {
         pedidoAtual.setMesa((Mesa) cmbMesa.getSelectedItem());
         pedidoAtual.setStatus((StatusPedido) cmbStatus.getSelectedItem());
         controller.alterarPedido(pedidoAtual);
-        pedidoAtual = controller.buscarPorCodigo(pedidoAtual.getCodigo());
+        pedidoAtual = controller.buscarPorCodigo(pedidoAtual.getPedidoId());
         listar();
         JOptionPane.showMessageDialog(content, "Pedido alterado com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
     }
@@ -298,9 +298,9 @@ public class PedidoForm implements FormularioBase {
     @Override
     public void excluir() {
         if (pedidoAtual == null) return;
-        int confirm = JOptionPane.showConfirmDialog(content, "Excluir pedido " + pedidoAtual.getCodigo() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+        int confirm = JOptionPane.showConfirmDialog(content, "Excluir pedido " + pedidoAtual.getPedidoId() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) return;
-        controller.excluirPedido(pedidoAtual.getCodigo());
+        controller.excluirPedido(pedidoAtual.getPedidoId());
         limparCampos();
     }
 

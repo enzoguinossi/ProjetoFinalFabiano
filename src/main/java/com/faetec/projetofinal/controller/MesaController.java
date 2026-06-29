@@ -26,19 +26,19 @@ public class MesaController {
         return linhas > 0;
     }
     public boolean alterar(Mesa mesa) {
-        String sql = "UPDATE Mesa SET quantidadeLugares = ?, setor = ?, status = ? WHERE codigo = ?";
+        String sql = "UPDATE Mesa SET quantidadeLugares = ?, setor = ?, status = ? WHERE mesa_id = ?";
         Object[] params = {
                 mesa.getQuantidadeLugares(),
                 mesa.getSetor(),
                 mesa.getStatus().name(),
-                mesa.getCodigo()
+                mesa.getMesaId()
         };
         int linhas = this.sql.executeUpdate(sql, params);
         return linhas > 0;
     }
 
     public boolean excluir(int codigo) {
-        String sql = "DELETE FROM Mesa WHERE codigo = ?";
+        String sql = "DELETE FROM Mesa WHERE mesa_id = ?";
         Object[] params = { codigo };
         int linhas = this.sql.executeUpdate(sql, params);
         return linhas > 0;
@@ -51,16 +51,16 @@ public class MesaController {
     }
 
     public Mesa buscarPorCodigo(int codigo) {
-        String sql = "SELECT * FROM Mesa WHERE codigo = ?";
+        String sql = "SELECT * FROM Mesa WHERE mesa_id = ?";
         Object[] params = { codigo };
         List<Map<String, Object>> linhas = this.sql.executeQuery(sql, params);
         if (linhas.isEmpty()) return null;
-        return mapearMesa(linhas.get(0));
+        return mapearMesa(linhas.getFirst());
     }
 
     private Mesa mapearMesa(Map<String, Object> linha) {
         Mesa m = new Mesa();
-        m.setCodigo(((Number) linha.get("codigo")).intValue());
+        m.setMesaId(((Number) linha.get("mesa_id")).intValue());
         m.setQuantidadeLugares(((Number) linha.get("quantidadeLugares")).intValue());
         m.setSetor((String) linha.get("setor"));
         m.setStatus(StatusMesa.valueOf((String) linha.get("status")));
