@@ -34,8 +34,6 @@ INSERT INTO Mesa (quantidadeLugares, setor, status) VALUES
     (2, 'Área Externa', 'LIVRE'),
     (10, 'Eventos', 'LIVRE');
 
-UPDATE Mesa SET status = 'OCUPADA' WHERE status = 'RESERVADA';
-
 -- PRATOS
 INSERT INTO Prato (nome, descricao, tipo, preco) VALUES
     ('Bruschetta', 'Pão italiano com tomate, manjericão e azeite', 'ENTRADA', 28.00),
