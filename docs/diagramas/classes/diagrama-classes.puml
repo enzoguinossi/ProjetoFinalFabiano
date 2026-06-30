@@ -35,7 +35,7 @@ frame "Enumeradores" as fenum {
 '===============================================================
 '                  CAMADA DE APRESENTAÇÃO (BOUNDARY)
 '===============================================================
-frame "Apresentação" as fap <<Frame>> {
+frame "Apresentação" as fap {
     interface FormularioBase {
       -- Operações do Formulário --
         + {abstract} salvar()
@@ -233,7 +233,7 @@ class FramePrincipal {
 '===============================================================
 '                  CAMADA DE CONTROLE (CONTROL)
 '===============================================================
-frame "Controle" as fco <<Rectangle>> {
+frame "Controle" as fco{
 
     class InterfaceController {
       -- Inicialização --
@@ -321,7 +321,7 @@ frame "Controle" as fco <<Rectangle>> {
 '===============================================================
 '                  CAMADA DE DADOS (DATA ACCESS)
 '===============================================================
-frame "Dados" as fda <<Database>> {
+frame "Dados" as fda {
     class SQLController {
       -- Configuração do Banco de Dados --
       - CONFIG_ARQUIVO: String
@@ -347,7 +347,7 @@ frame "Dados" as fda <<Database>> {
 '===============================================================
 '                  ENTIDADES (MODEL)
 '===============================================================
-frame "Entidades" as fen <<Folder>> {
+frame "Entidades" as fen {
 
     class Cliente {
       - clienteId: int
